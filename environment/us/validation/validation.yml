@@ -1,0 +1,33 @@
+---
+- name: Validate Applied Security and NAT Rules on Target US Firewall
+  hosts: "{{ fw_name }}"
+  connection: local
+  gather_facts: false
+
+  vars:
+    panos_provider:
+      ip_address: "{{ fw_ip_address }}"
+      username: "{{ panos_username }}"
+      password: "{{ panos_password }}"
+
+  tasks:
+    - name: Query security rule configuration via PAN-OS Op command
+      paloaltonetworks.panos.panos_op:
+        provider: "{{ panos_provider }}"
+        cmd: "show running security-policy"
+      register: sec_policy_out
+
+    - name: Query NAT rule configuration via PAN-OS Op command
+      paloaltonetworks.panos.panos_op:
+        provider: "{{ panos_provider }}"
+        cmd: "show running nat-policy"
+      register: nat_policy_out
+
+    - name: Assert expected security and NAT rules are present
+      ansible.builtin.assert:
+        that:
+          - "'PERMIT_DNS' in sec_policy_out.stdout"
+          - "'PERMIT_WEB_TRAFFIC' in sec_policy_out.stdout"
+          - "'LAN_TO_WAN' in nat_policy_out.stdout"
+        fail_msg: "FAILED: Expected security or NAT rules are missing on {{ fw_name }}."
+        success_msg: "APPLIED: Security and NAT rules verified on {{ fw_name }}."

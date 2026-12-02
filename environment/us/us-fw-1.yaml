@@ -1,0 +1,46 @@
+---
+- name: Configure Security Rules and NAT Rules on US-FW-1
+  hosts: US-FW-1
+  connection: local
+  gather_facts: false
+
+  vars:
+    panos_provider:
+      ip_address: "{{ fw_ip_address }}"
+      username: "{{ panos_username }}"
+      password: "{{ panos_password }}"
+
+  tasks:
+    - name: Configure Security Policy Rules
+      paloaltonetworks.panos.panos_security_rule:
+        provider: "{{ panos_provider }}"
+        vsys: "{{ vsys_name }}"
+        rule_name: "{{ item.name }}"
+        rule_type: "{{ item.rule_type }}"
+        source_zone: "{{ item.source_zones }}"
+        source_ip: "{{ item.source_addresses }}"
+        destination_zone: "{{ item.destination_zones }}"
+        destination_ip: "{{ item.destination_addresses }}"
+        application: "{{ item.applications }}"
+        service: "{{ item.services }}"
+        action: "{{ item.action }}"
+        log_end: "{{ item.log_end }}"
+        state: present
+      loop: "{{ security_rules }}"
+
+    - name: Configure Dynamic IP and Port NAT Rules
+      paloaltonetworks.panos.panos_nat_rule:
+        provider: "{{ panos_provider }}"
+        vsys: "{{ vsys_name }}"
+        rule_name: "{{ item.name }}"
+        source_zone: ["{{ item.source_zone }}"]
+        destination_zone: "{{ item.destination_zone }}"
+        destination_interface: "{{ item.destination_interface }}"
+        source_ip: "{{ item.source_addresses }}"
+        destination_ip: "{{ item.destination_addresses }}"
+        service: "{{ item.service }}"
+        snat_type: "{{ item.snat_type }}"
+        snat_interface: "{{ item.snat_interface }}"
+        snat_interface_ip: "{{ item.snat_interface_ip }}"
+        state: present
+      loop: "{{ nat_rules }}"
