@@ -23,6 +23,12 @@
         cmd: "show running nat-policy"
       register: nat_policy_out
 
+    - name: Show raw security and NAT policy output for verification
+      ansible.builtin.debug:
+        msg:
+          - "SEC_STDOUT: {{ sec_policy_out.stdout }}"
+          - "NAT_STDOUT: {{ nat_policy_out.stdout }}"
+
     - name: Assert expected security and NAT rules are present
       ansible.builtin.assert:
         that:
