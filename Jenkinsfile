@@ -16,6 +16,7 @@ pipeline {
 
     environment {
         ANSIBLE_CONFIG = "${WORKSPACE}/ansible.cfg"
+        PYTHONWARNINGS = "ignore::ansible._internal._ssh._ssh_agent.CryptographyDeprecationWarning"
     }
 
     stages {
