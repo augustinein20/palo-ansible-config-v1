@@ -28,7 +28,7 @@ pipeline {
                 )]) {
                     sh '''
                         ansible-playbook -i environment/us/inventory/hosts.ini environment/us/us-fw-1.yaml \
-                          -e "@environment/us/variables/main.yml" \
+                          -e "@environment/us/variables/us-fw-1/us-fw-1.yml" \
                           -e "panos_username=${PANOS_USERNAME}" \
                           -e "panos_password=${PANOS_PASSWORD}"
                     '''
@@ -45,7 +45,7 @@ pipeline {
                 )]) {
                     sh '''
                         ansible-playbook -i environment/us/inventory/hosts.ini environment/us/commit/commit.yml \
-                          -e "@environment/us/variables/main.yml" \
+                          -e "@environment/us/variables/us-fw-1/us-fw-1.yml" \
                           -e "panos_username=${PANOS_USERNAME}" \
                           -e "panos_password=${PANOS_PASSWORD}"
                     '''
@@ -62,7 +62,7 @@ pipeline {
                 )]) {
                     sh '''
                         ansible-playbook -i environment/us/inventory/hosts.ini environment/us/validation/validation.yml \
-                          -e "@environment/us/variables/main.yml" \
+                          -e "@environment/us/variables/us-fw-1/us-fw-1.yml" \
                           -e "panos_username=${PANOS_USERNAME}" \
                           -e "panos_password=${PANOS_PASSWORD}"
                     '''

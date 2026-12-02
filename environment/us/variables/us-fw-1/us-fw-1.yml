@@ -1,0 +1,39 @@
+---
+fw_name: "US-FW-1"
+fw_ip_address: "192.168.1.15"
+vsys_name: "vsys1"
+
+security_rules:
+  - name: "PERMIT_DNS"
+    rule_type: "universal"
+    source_zones: ["US_LAN"]
+    source_addresses: ["10.10.10.100"]
+    destination_zones: ["US_WAN"]
+    destination_addresses: ["any"]
+    applications: ["dns"]
+    services: ["application-default"]
+    action: "allow"
+    log_end: true
+
+  - name: "PERMIT_WEB_TRAFFIC"
+    rule_type: "universal"
+    source_zones: ["US_LAN"]
+    source_addresses: ["10.10.10.100"]
+    destination_zones: ["US_WAN"]
+    destination_addresses: ["any"]
+    applications: ["any"]
+    services: ["service-http", "service-https"]
+    action: "allow"
+    log_end: true
+
+nat_rules:
+  - name: "LAN_TO_WAN"
+    source_zone: "US_LAN"
+    destination_zone: "US_WAN"
+    destination_interface: "ethernet1/1"
+    source_addresses: ["any"]
+    destination_addresses: ["any"]
+    service: "any"
+    snat_type: "dynamic-ip-and-port"
+    snat_interface: "ethernet1/1"
+    snat_interface_ip: "192.168.1.115/24"

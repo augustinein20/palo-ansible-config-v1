@@ -1,0 +1,17 @@
+---
+- name: Commit Candidate Configuration on Target US Firewall
+  hosts: "{{ fw_name }}"
+  connection: local
+  gather_facts: false
+
+  vars:
+    panos_provider:
+      ip_address: "{{ fw_ip_address }}"
+      username: "{{ panos_username }}"
+      password: "{{ panos_password }}"
+
+  tasks:
+    - name: Commit candidate configuration to PAN-OS
+      paloaltonetworks.panos.panos_commit_panos:
+        provider: "{{ panos_provider }}"
+        sync: true
