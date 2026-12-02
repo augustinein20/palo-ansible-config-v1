@@ -29,13 +29,15 @@
       loop: "{{ security_rules }}"
 
     - name: Configure Dynamic IP and Port NAT Rules
-      paloaltonetworks.panos.panos_nat_rule:
+      paloaltonetworks.panos.panos_nat_rule2:
         provider: "{{ panos_provider }}"
         vsys: "{{ vsys_name }}"
-        rule_name: "{{ item.name }}"
-        source_zone: ["{{ item.source_zone }}"]
-        destination_zone: "{{ item.destination_zone }}"
-        destination_interface: "{{ item.destination_interface }}"
+        name: "{{ item.name }}"
+        from_zones:
+          - "{{ item.source_zone }}"
+        to_zones:
+          - "{{ item.destination_zone }}"
+        to_interface: "{{ item.destination_interface }}"
         source_addresses: "{{ item.source_addresses }}"
         destination_addresses: "{{ item.destination_addresses }}"
         service: "{{ item.service }}"
