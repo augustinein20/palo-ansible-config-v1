@@ -23,17 +23,19 @@
         cmd: "show running nat-policy"
       register: nat_policy_out
 
-    - name: Show raw security and NAT policy output for verification
+    - name: Display security policy query output
       ansible.builtin.debug:
-        msg:
-          - "SEC_STDOUT: {{ sec_policy_out.stdout }}"
-          - "NAT_STDOUT: {{ nat_policy_out.stdout }}"
+        var: sec_policy_out.stdout
+
+    - name: Display NAT policy query output
+      ansible.builtin.debug:
+        var: nat_policy_out.stdout
 
     - name: Assert expected security and NAT rules are present
       ansible.builtin.assert:
         that:
-          - "'PERMIT_DNS' in sec_policy_out.stdout"
-          - "'PERMIT_WEB_TRAFFIC' in sec_policy_out.stdout"
-          - "'LAN_TO_WAN' in nat_policy_out.stdout"
+          - "'PERMIT_DNS' in (sec_policy_out.stdout | string)"
+          - "'PERMIT_WEB_TRAFFIC' in (sec_policy_out.stdout | string)"
+          - "'LAN_TO_WAN' in (nat_policy_out.stdout | string)"
         fail_msg: "FAILED: Expected security or NAT rules are missing on {{ fw_name }}."
         success_msg: "APPLIED: Security and NAT rules verified on {{ fw_name }}."
