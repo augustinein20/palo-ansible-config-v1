@@ -44,6 +44,5 @@
         source_translation_type: "{{ item.source_translation_type }}"
         source_translation_address_type: "{{ item.source_translation_address_type }}"
         source_translation_interface: "{{ item.source_translation_interface }}"
-        source_translation_ip_address: "{{ item.source_translation_ip_address }}"
         state: present
       loop: "{{ nat_rules }}"
