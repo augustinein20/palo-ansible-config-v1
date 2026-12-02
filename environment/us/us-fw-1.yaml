@@ -36,11 +36,12 @@
         source_zone: ["{{ item.source_zone }}"]
         destination_zone: "{{ item.destination_zone }}"
         destination_interface: "{{ item.destination_interface }}"
-        source_ip: "{{ item.source_addresses }}"
-        destination_ip: "{{ item.destination_addresses }}"
+        source_addresses: "{{ item.source_addresses }}"
+        destination_addresses: "{{ item.destination_addresses }}"
         service: "{{ item.service }}"
-        snat_type: "{{ item.snat_type }}"
-        snat_interface: "{{ item.snat_interface }}"
-        snat_interface_ip: "{{ item.snat_interface_ip }}"
+        source_translation_type: "{{ item.source_translation_type }}"
+        source_translation_address_type: "{{ item.source_translation_address_type }}"
+        source_translation_interface: "{{ item.source_translation_interface }}"
+        source_translation_ip_address: "{{ item.source_translation_ip_address }}"
         state: present
       loop: "{{ nat_rules }}"
