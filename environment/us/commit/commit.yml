@@ -11,7 +11,7 @@
       password: "{{ panos_password }}"
 
   tasks:
-    - name: Commit candidate configuration to PAN-OS
-      paloaltonetworks.panos.panos_commit_panos:
+    - name: Commit candidate configuration to PAN-OS firewall
+      paloaltonetworks.panos.panos_commit_firewall:
         provider: "{{ panos_provider }}"
         sync: true
