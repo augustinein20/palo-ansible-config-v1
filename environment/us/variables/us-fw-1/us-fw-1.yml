@@ -34,6 +34,7 @@ nat_rules:
     source_addresses: ["any"]
     destination_addresses: ["any"]
     service: "any"
-    snat_type: "dynamic-ip-and-port"
-    snat_interface: "ethernet1/1"
-    snat_interface_ip: "192.168.1.115/24"
+    source_translation_type: "dynamic-ip-and-port"
+    source_translation_address_type: "interface-address"
+    source_translation_interface: "ethernet1/1"
+    source_translation_ip_address: "192.168.1.115"
